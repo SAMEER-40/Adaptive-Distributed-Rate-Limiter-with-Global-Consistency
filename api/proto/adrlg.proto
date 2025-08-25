@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package adrlg.v1;
+
+option go_package = "github.com/SAMEER-40/adrlg/api/gen/v1;adrlgv1";
+
+service ADRLG {
+  // Fast-path check for rate limiting
+  rpc CheckRate(CheckRequest) returns (CheckResponse) {}
+
+  // Reserve tokens for concurrency/lease semantics
+}
+
+message CheckResponse {
+  bool allowed = 1;
+  int64 remaining = 2;
+  string reason = 3;
+  // RetryAfter indicates how long to wait before retrying (in milliseconds)
+  int64 retry_after_ms = 4;
+}
+
+message ReserveRequest {
+  string key = 1;
+  int32 tokens = 2;
+  int64 ttl_ms = 3;
+}
+
+message ReserveResponse {
+  string lease_id = 1;
+  bool allowed = 2;
+  string error = 3;
+}
+
+message UsageReport {
+  string node_id = 1;
+  map<string, int64> usage = 2; // key -> used_tokens
+  int64 timestamp = 3;
+}
+
+message Ack {
+  bool success = 1;
+  string message = 2;
+}
+
+message QuotaConfig {
+  string config_version = 1;
+  map<string, int64> quotas = 2; // key -> limit
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string version = 2;
+}
