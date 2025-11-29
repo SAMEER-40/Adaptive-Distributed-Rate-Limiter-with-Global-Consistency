@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  control-plane:
+    build:
+      context: .
+      dockerfile: deployments/docker-compose/Dockerfile.control-plane
+    ports:
+      - "8080:8080" # gRPC/HTTP
+    environment:
+      - ROLE=control-plane
+    networks:
+      - adrlg-net
+
+  dataplane-1:
+    build:
+      context: .
+      dockerfile: deployments/docker-compose/Dockerfile.dataplane
+    environment:
+      - ROLE=dataplane
+      - CONTROL_PLANE_ADDR=control-plane:8080
+    depends_on:
+      - control-plane
+    networks:
+      - adrlg-net
+
+  dataplane-2:
+    build:
+      context: .
+      dockerfile: deployments/docker-compose/Dockerfile.dataplane
+    environment:
+      - ROLE=dataplane
+      - CONTROL_PLANE_ADDR=control-plane:8080
+    depends_on:
+      - control-plane
+    networks:
+      - adrlg-net
+
+networks:
+  adrlg-net:
+    driver: bridge

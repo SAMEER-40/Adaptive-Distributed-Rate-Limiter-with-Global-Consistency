@@ -1,0 +1,22 @@
+=== RUN   TestQuotaAllocator_Adaptive
+2025/11/29 02:41:51 [STORE] Set usage:api_v1:dataplane-1 = 200
+2025/11/29 02:41:51 [STORE] Get usage:api_v1:dataplane-1 = 200
+2025/11/29 02:41:51 [DEBUG] Key=api_v1 Usage=200 Delta=200 Rate=100.00 Smoothed=100.00 Limit=100 Util=1.00
+2025/11/29 02:41:51 [ControlPlane] High Load (1.00): Increased limit for api_v1 to 120
+2025/11/29 02:41:51 [STORE] Set quota:api_v1:limit = 120
+2025/11/29 02:41:51 [DEBUG] Wrote quota:api_v1:limit = 120
+2025/11/29 02:41:51 [ControlPlane] Rebalancing api_v1: Global=120, Nodes=1, PerNode=120
+2025/11/29 02:41:51 [STORE] Get quota:api_v1:limit = 120
+    allocator_test.go:63: [TEST] Value in storage after high load: 120
+2025/11/29 02:41:51 [STORE] Set usage:api_v1:dataplane-1 = 220
+2025/11/29 02:41:51 [STORE] Get usage:api_v1:dataplane-1 = 220
+2025/11/29 02:41:51 [DEBUG] Key=api_v1 Usage=220 Delta=20 Rate=10.00 Smoothed=55.00 Limit=120 Util=0.46
+2025/11/29 02:41:51 [STORE] Set quota:api_v1:limit = 120
+2025/11/29 02:41:51 [DEBUG] Wrote quota:api_v1:limit = 120
+2025/11/29 02:41:51 [ControlPlane] Rebalancing api_v1: Global=120, Nodes=1, PerNode=120
+2025/11/29 02:41:51 [STORE] Get quota:api_v1:limit = 120
+    allocator_test.go:80: expected decreased quota 108, got 120
+--- FAIL: TestQuotaAllocator_Adaptive (0.00s)
+FAIL
+FAIL	github.com/SAMEER-40/adrlg/internal/control	0.938s
+FAIL
